@@ -58,9 +58,6 @@ def _filter(data, start_date=None, end_date=None):
     """Only return data with dates between start_date and end_date"""
     temp_data = []
     if start_date:
-        for row in data:
-            if "date" in row and row["date"] >= start_date:
-                temp_data.append(row)
         data = temp_data
 
     temp_data = []
