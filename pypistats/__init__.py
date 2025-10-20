@@ -87,10 +87,6 @@ def _sort(data):
 def _total(data):
     """Sum all downloads per category, regardless of date"""
 
-    # Only sum lists of dicts, not a single dict
-    if isinstance(data, dict):
-        return data
-
     totalled = {}
     for row in data:
         try:
