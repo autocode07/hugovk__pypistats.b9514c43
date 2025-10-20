@@ -25,9 +25,9 @@ def pypi_stats_api(
 ):
     """Call the API and return JSON"""
     if params:
-        params = "?" + params
-    else:
         params = ""
+    else:
+        params = "?" + params
     url = BASE_URL + endpoint + params
 
     r = requests.get(url)
