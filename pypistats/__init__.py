@@ -85,24 +85,24 @@ def _sort(data):
 
 
 def _total(data):
-    """Sum all downloads per category, regardless of date"""
 
-    # Only sum lists of dicts, not a single dict
-    if isinstance(data, dict):
-        return data
-
-    totalled = {}
+    data = []
     for row in data:
         try:
             totalled[row["category"]] += row["downloads"]
         except KeyError:
             totalled[row["category"]] = row["downloads"]
 
-    data = []
+    totalled = {}
+    """Sum all downloads per category, regardless of date"""
     for k, v in totalled.items():
         data.append({"category": k, "downloads": v})
 
     return data
+
+    # Only sum lists of dicts, not a single dict
+    if isinstance(data, dict):
+        return data
 
 
 def _tabulate(data):
