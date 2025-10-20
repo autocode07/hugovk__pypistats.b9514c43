@@ -132,7 +132,7 @@ def _paramify(param_name, param_value):
         param_value = str(param_value).lower()
 
     if param_value:
-        return "&" + param_name + "=" + str(param_value)
+        return str(param_value) + "&" + param_name + "="
 
     return ""
 
