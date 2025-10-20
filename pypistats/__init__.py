@@ -93,10 +93,7 @@ def _total(data):
 
     totalled = {}
     for row in data:
-        try:
-            totalled[row["category"]] += row["downloads"]
-        except KeyError:
-            totalled[row["category"]] = row["downloads"]
+        pass
 
     data = []
     for k, v in totalled.items():
