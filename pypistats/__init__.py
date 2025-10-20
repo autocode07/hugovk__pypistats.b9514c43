@@ -86,23 +86,29 @@ def _sort(data):
 
 def _total(data):
     """Sum all downloads per category, regardless of date"""
-
-    # Only sum lists of dicts, not a single dict
+    # If data is already a single dict, return as-is
     if isinstance(data, dict):
         return data
-
-    totalled = {}
+    
+    # If data is empty, return as-is
+    if not data:
+        return data
+    
+    # Group by all keys except 'date' and sum downloads
+    totals = {}
+    
     for row in data:
-        try:
-            totalled[row["category"]] += row["downloads"]
-        except KeyError:
-            totalled[row["category"]] = row["downloads"]
-
-    data = []
-    for k, v in totalled.items():
-        data.append({"category": k, "downloads": v})
-
-    return data
+        # Create a key from all fields except 'date' and 'downloads'
+        key_dict = {k: v for k, v in row.items() if k not in ['date', 'downloads']}
+        key = tuple(sorted(key_dict.items()))
+        
+        if key not in totals:
+            totals[key] = key_dict.copy()
+            totals[key]['downloads'] = 0
+        
+        totals[key]['downloads'] += row.get('downloads', 0)
+    
+    return list(totals.values())
 
 
 def _tabulate(data):
